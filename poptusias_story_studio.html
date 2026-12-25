@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poptusias Story Studio — Template IG Story 9:16</title>
+  <style>
+    /* ================================
+       RESET & DESIGN TOKENS (ZERO-DEP)
+       ================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F1F4F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F7F8FA;
+      --ink: #111827;
+      --muted: #4B5563;
+      --yellow: #FACC15;
+      --green: #4ADE80;
+      --border: 3px solid #111827;
+      --shadow: 4px 4px 0px #111827;
+      --shadow-sm: 2px 2px 0px #111827;
+      --shadow-lg: 6px 6px 0px #111827;
+      --radius: 16px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================================
+       HEADER
+       ================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(241, 244, 248, 0.96);
+      border-bottom: var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* ================================
+       LAYOUT
+       ================================ */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .container {
+        flex-direction: row-reverse;
+        align-items: flex-start;
+        gap: 28px;
+        padding: 28px 24px 48px;
+      }
+      .preview-col {
+        width: 44%;
+        position: sticky;
+        top: 88px;
+      }
+      .controls-col {
+        width: 56%;
+      }
+    }
+
+    /* ================================
+       PREVIEW CARD
+       ================================ */
+    .preview-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .preview-wrap {
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .preview-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .res-badge {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 3px 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .canvas-frame {
+      background: var(--bg-surface);
+      border: var(--border);
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    #storyCanvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      display: block;
+      border-radius: 12px;
+      background: #F1F4F8;
+    }
+
+    .preview-tip {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ================================
+       CONTROL CARDS
+       ================================ */
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* Drop zone */
+    .drop-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 14px;
+      border: 2.5px dashed var(--ink);
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      background: #FEF9C3;
+    }
+
+    .drop-zone svg {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .drop-zone-main {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .drop-zone-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* Buttons & toggles */
+    .link-danger {
+      background: none;
+      border: none;
+      color: #DC2626;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .field {
+      margin-top: 12px;
+    }
+
+    .field:first-child {
+      margin-top: 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .label-upper {
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      outline: none;
+      transition: box-shadow 0.12s ease;
+    }
+
+    .text-input:focus {
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    /* Sliders */
+    input[type="range"].neo-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].neo-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      cursor: pointer;
+    }
+
+    input[type="range"].neo-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      cursor: pointer;
+    }
+
+    /* Segmented groups */
+    .seg-group {
+      display: inline-flex;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 2px solid var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--yellow);
+    }
+
+    /* Theme cards */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .theme-btn {
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 10px 6px;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      background: #FEF9C3;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+
+    .swatch-grey {
+      background: #F1F4F8;
+    }
+
+    .swatch-grid {
+      background-color: #F1F4F8;
+      background-image:
+        linear-gradient(rgba(17, 24, 39, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 24, 39, 0.25) 1px, transparent 1px);
+      background-size: 6px 6px;
+    }
+
+    .swatch-dark {
+      background: #14161A;
+    }
+
+    /* Chip buttons */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .color-btn {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .color-btn.active {
+      box-shadow: var(--shadow-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Checkbox switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed #CBD5E1;
+      margin-top: 12px;
+    }
+
+    .toggle-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .toggle-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .neo-checkbox {
+      width: 22px;
+      height: 22px;
+      accent-color: #111827;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 900;
+      padding: 15px 20px;
+      border: var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .btn-primary:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-primary svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 2px solid var(--yellow);
+      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 90vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-badge">P</div>
+        <div class="brand-text">
+          <h1>Poptusias Story Studio</h1>
+          <p>Template IG Story 9:16 (1080×1920) • Katalog Buku</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- LIVE PREVIEW -->
+    <aside class="preview-col">
+      <div class="preview-wrap">
+        <div class="preview-meta">
+          <span class="preview-label">Live Preview • 9:16</span>
+          <span class="res-badge">1080 x 1920 px</span>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="storyCanvas" width="1080" height="1920"></canvas>
+        </div>
+        <p class="preview-tip">
+          Tips: Upload PNG ke Story IG lalu tempel <strong>Stiker Link</strong> di bagian bawah.
+        </p>
+      </div>
+    </aside>
+
+    <!-- CONTROLS -->
+    <section class="controls-col">
+
+      <!-- 1. Upload Screenshot Produk -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-num">1</span> Upload Screenshot Produk</h2>
+          <button type="button" id="resetImgBtn" class="link-danger hidden">Reset Gambar</button>
+        </div>
+
+        <label id="dropZone" for="imageInput" class="drop-zone">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="drop-zone-main">Pilih atau seret screenshot Amazon / Shopee</span>
+          <span class="drop-zone-sub">PNG, JPG, atau WEBP</span>
+          <input id="imageInput" type="file" accept="image/*" class="sr-only" />
+        </label>
+
+        <div class="field" style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;">
+          <span class="label-upper" style="font-size:12px; font-weight:800;">Mode Gambar</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn fit-btn active" data-fit="contain">Contain</button>
+            <button type="button" class="seg-btn fit-btn" data-fit="cover">Cover</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span>Zoom</span>
+            <span id="zoomVal">100%</span>
+          </div>
+          <input id="zoomSlider" type="range" min="50" max="200" value="100" class="neo-range" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span>Posisi Vertikal</span>
+            <span id="posYVal">0</span>
+          </div>
+          <input id="posYSlider" type="range" min="-200" max="200" value="0" class="neo-range" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span>Posisi Horizontal</span>
+            <span id="posXVal">0</span>
+          </div>
+          <input id="posXSlider" type="range" min="-200" max="200" value="0" class="neo-range" />
+        </div>
+      </div>
+
+      <!-- 2. Tema Latar -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-num">2</span> Tema Latar</h2>
+        </div>
+        <div class="theme-grid">
+          <button type="button" class="theme-btn active" data-theme="coolgrey">
+            <span class="swatch swatch-grey"></span>
+            Cool Grey
+          </button>
+          <button type="button" class="theme-btn" data-theme="grid">
+            <span class="swatch swatch-grid"></span>
+            Grid Cool Grey
+          </button>
+          <button type="button" class="theme-btn" data-theme="dark">
+            <span class="swatch swatch-dark"></span>
+            Charcoal Dark
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. YouTube-Style Ad Badge -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-num">3</span> YouTube-Style Ad Badge</h2>
+        </div>
+
+        <div class="chip-wrap" style="margin-bottom:12px;">
+          <button type="button" class="chip-btn ad-preset active" data-ad="Iklan • 0:05">Iklan • 0:05</button>
+          <button type="button" class="chip-btn ad-preset" data-ad="Bersponsor • ⓘ">Bersponsor • ⓘ</button>
+          <button type="button" class="chip-btn ad-preset" data-ad="Skip Iklan ⏭">Skip Iklan ⏭</button>
+          <button type="button" class="chip-btn ad-preset" data-ad="Jeda Iklan">Jeda Iklan</button>
+        </div>
+
+        <div class="field">
+          <label for="adBadgeInput" class="label-row">
+            <span class="label-upper">Teks Badge Iklan</span>
+          </label>
+          <input id="adBadgeInput" type="text" value="Iklan • 0:05" class="text-input" placeholder="Tulis teks badge iklan..." />
+        </div>
+
+        <div class="field" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <span class="label-upper" style="font-size:12px; font-weight:800;">Gaya Badge</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn adstyle-btn active" data-adstyle="yt-dark">Dark YouTube</button>
+            <button type="button" class="seg-btn adstyle-btn" data-adstyle="neo-light">Light Neo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Teks Hook & Info Produk -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-num">4</span> Teks Hook & Info Produk</h2>
+        </div>
+
+        <div class="field">
+          <label for="headlineInput" class="label-row">
+            <span class="label-upper">Headline / Hook Atas</span>
+          </label>
+          <input id="headlineInput" type="text" value="REKOMENDASI BUKU" class="text-input" placeholder="Contoh: REKOMENDASI BUKU" />
+        </div>
+
+        <div class="field">
+          <label for="subnoteInput" class="label-row">
+            <span class="label-upper">Sub-judul / Catatan Bawah</span>
+          </label>
+          <input id="subnoteInput" type="text" value="Cek harga terbaru & link resmi di bawah" class="text-input" placeholder="Catatan singkat..." />
+        </div>
+
+        <div class="field">
+          <label for="promoInput" class="label-row">
+            <span class="label-upper">Badge Harga / Promo</span>
+          </label>
+          <input id="promoInput" type="text" value="Harga lebih murah di Amazon" class="text-input" placeholder="Contoh: Harga lebih murah di Amazon" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label-upper">Warna Badge</span>
+          </div>
+          <div class="chip-wrap">
+            <button type="button" class="color-btn badge-color-btn active" data-color="yellow" style="background:#FACC15;">Kuning Pop</button>
+            <button type="button" class="color-btn badge-color-btn" data-color="white" style="background:#FFFFFF;">Putih Clean</button>
+            <button type="button" class="color-btn badge-color-btn" data-color="green" style="background:#4ADE80;">Hijau Neon</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Sembunyikan garis bantu saat download</div>
+            <div class="toggle-sub">Otomatis menghilangkan kotak "Area Stiker Link IG" di file PNG</div>
+          </div>
+          <input id="hideGuideToggle" type="checkbox" class="neo-checkbox" checked />
+        </div>
+      </div>
+
+      <!-- 5. Download Button -->
+      <button type="button" id="downloadBtn" class="btn-primary">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        </svg>
+        Download Story (PNG 1080×1920)
+      </button>
+
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        var canvas = document.getElementById('storyCanvas');
+        var ctx = canvas.getContext('2d');
+        if (!canvas || !ctx) {
+          throw new Error('Canvas 2D tidak didukung di browser ini.');
+        }
+
+        var W = 1080;
+        var H = 1920;
+        var FONT_STACK = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+        var state = {
+          image: null,
+          fitMode: 'contain',
+          zoom: 1,
+          posX: 0,
+          posY: 0,
+          theme: 'coolgrey',
+          adBadgeText: 'Iklan • 0:05',
+          adBadgeStyle: 'yt-dark',
+          headline: 'REKOMENDASI BUKU',
+          subnote: 'Cek harga terbaru & link resmi di bawah',
+          promo: 'Harga lebih murah di Amazon',
+          badgeColor: 'yellow',
+          hideGuideOnExport: true
+        };
+
+        var THEMES = {
+          coolgrey: {
+            bg: '#F1F4F8',
+            grid: false,
+            text: '#111827',
+            muted: '#4B5563',
+            cardBg: '#FFFFFF',
+            border: '#111827',
+            shadow: '#111827',
+            hookBg: '#111827',
+            hookText: '#FACC15',
+            guideBg: 'rgba(255, 255, 255, 0.72)',
+            guideStroke: '#64748B',
+            guideText: '#334155'
+          },
+          grid: {
+            bg: '#F1F4F8',
+            grid: true,
+            text: '#111827',
+            muted: '#4B5563',
+            cardBg: '#FFFFFF',
+            border: '#111827',
+            shadow: '#111827',
+            hookBg: '#111827',
+            hookText: '#FACC15',
+            guideBg: 'rgba(255, 255, 255, 0.8)',
+            guideStroke: '#475569',
+            guideText: '#1E293B'
+          },
+          dark: {
+            bg: '#14161A',
+            grid: false,
+            text: '#F1F5F9',
+            muted: '#94A3B8',
+            cardBg: '#FFFFFF',
+            border: '#FACC15',
+            shadow: '#000000',
+            hookBg: '#FACC15',
+            hookText: '#111827',
+            guideBg: 'rgba(250, 204, 21, 0.1)',
+            guideStroke: '#FACC15',
+            guideText: '#FACC15'
+          }
+        };
+
+        var BADGE_COLORS = {
+          yellow: { bg: '#FACC15', text: '#111827', border: '#111827' },
+          white: { bg: '#FFFFFF', text: '#111827', border: '#111827' },
+          green: { bg: '#4ADE80', text: '#111827', border: '#111827' }
+        };
+
+        // Safe roundedRect helper using quadraticCurveTo (works on all mobile webviews)
+        function drawRoundRect(context, x, y, width, height, radius) {
+          var r = Math.min(radius, width / 2, height / 2);
+          context.beginPath();
+          context.moveTo(x + r, y);
+          context.lineTo(x + width - r, y);
+          context.quadraticCurveTo(x + width, y, x + width, y + r);
+          context.lineTo(x + width, y + height - r);
+          context.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+          context.lineTo(x + r, y + height);
+          context.quadraticCurveTo(x, y + height, x, y + height - r);
+          context.lineTo(x, y + r);
+          context.quadraticCurveTo(x, y, x + r, y);
+          context.closePath();
+        }
+
+        // Safe word wrapper
+        function wrapText(context, text, maxWidth) {
+          var str = (text || '').trim();
+          if (!str) return [];
+          var words = str.split(/\s+/);
+          var lines = [];
+          var current = '';
+          for (var i = 0; i < words.length; i++) {
+            var test = current ? current + ' ' + words[i] : words[i];
+            if (context.measureText(test).width > maxWidth && current) {
+              lines.push(current);
+              current = words[i];
+            } else {
+              current = test;
+            }
+          }
+          if (current) lines.push(current);
+          return lines;
+        }
+
+        var toastTimer = null;
+        function showToast(msg) {
+          var el = document.getElementById('toast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.remove('hidden');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.classList.add('hidden');
+          }, 2600);
+        }
+
+        function renderStory(targetCtx, isExport) {
+          var t = THEMES[state.theme] || THEMES.coolgrey;
+          var b = BADGE_COLORS[state.badgeColor] || BADGE_COLORS.yellow;
+
+          // 1. Background
+          targetCtx.fillStyle = t.bg;
+          targetCtx.fillRect(0, 0, W, H);
+
+          // Optional subtle blue-grey grid
+          if (t.grid) {
+            targetCtx.save();
+            targetCtx.strokeStyle = 'rgba(100, 116, 139, 0.16)';
+            targetCtx.lineWidth = 2;
+            var step = 60;
+            for (var gx = 0; gx <= W; gx += step) {
+              targetCtx.beginPath();
+              targetCtx.moveTo(gx, 0);
+              targetCtx.lineTo(gx, H);
+              targetCtx.stroke();
+            }
+            for (var gy = 0; gy <= H; gy += step) {
+              targetCtx.beginPath();
+              targetCtx.moveTo(0, gy);
+              targetCtx.lineTo(W, gy);
+              targetCtx.stroke();
+            }
+            targetCtx.restore();
+          }
+
+          var marginX = 72;
+          var topY = 120;
+
+          // 2. YouTube-Style Ad Badge (top-right inside Story)
+          var adText = (state.adBadgeText || '').trim();
+          var adWidth = 0;
+          if (adText) {
+            targetCtx.save();
+            targetCtx.font = '700 28px ' + FONT_STACK;
+            var isDarkPill = state.adBadgeStyle === 'yt-dark';
+            var dotSpace = isDarkPill ? 30 : 0;
+            var textW = targetCtx.measureText(adText).width;
+            adWidth = Math.min(textW + dotSpace + 56, 460);
+            var adH = 66;
+            var adX = W - marginX - adWidth;
+
+            if (isDarkPill) {
+              drawRoundRect(targetCtx, adX, topY, adWidth, adH, 33);
+              targetCtx.fillStyle = 'rgba(20, 20, 20, 0.88)';
+              targetCtx.fill();
+              targetCtx.lineWidth = 2;
+              targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+              targetCtx.stroke();
+
+              targetCtx.beginPath();
+              targetCtx.arc(adX + 28, topY + adH / 2, 7.5, 0, Math.PI * 2);
+              targetCtx.fillStyle = '#FACC15';
+              targetCtx.fill();
+
+              targetCtx.fillStyle = '#FFFFFF';
+              targetCtx.textAlign = 'left';
+              targetCtx.textBaseline = 'middle';
+              targetCtx.fillText(adText, adX + 28 + 20, topY + adH / 2 + 1);
+            } else {
+              drawRoundRect(targetCtx, adX + 5, topY + 5, adWidth, adH, 33);
+              targetCtx.fillStyle = t.shadow;
+              targetCtx.fill();
+
+              drawRoundRect(targetCtx, adX, topY, adWidth, adH, 33);
+              targetCtx.fillStyle = '#FFFFFF';
+              targetCtx.fill();
+              targetCtx.lineWidth = 4;
+              targetCtx.strokeStyle = '#111827';
+              targetCtx.stroke();
+
+              targetCtx.fillStyle = '#111827';
+              targetCtx.textAlign = 'center';
+              targetCtx.textBaseline = 'middle';
+              targetCtx.fillText(adText, adX + adWidth / 2, topY + adH / 2 + 1);
+            }
+            targetCtx.restore();
+          }
+
+          // 3. Headline / Hook Tag (top-left)
+          var hookText = (state.headline || '').trim();
+          if (hookText) {
+            targetCtx.save();
+            targetCtx.font = '800 30px ' + FONT_STACK;
+            var maxHookW = W - marginX * 2 - (adWidth > 0 ? adWidth + 24 : 0);
+            var hookLines = wrapText(targetCtx, hookText, maxHookW).slice(0, 2);
+            var longestHook = 0;
+            for (var h = 0; h < hookLines.length; h++) {
+              var lw = targetCtx.measureText(hookLines[h]).width;
+              if (lw > longestHook) longestHook = lw;
+            }
+            var tagW = Math.min(longestHook + 48, maxHookW + 32);
+            var tagH = hookLines.length === 1 ? 66 : 108;
+
+            drawRoundRect(targetCtx, marginX + 6, topY + 6, tagW, tagH, 16);
+            targetCtx.fillStyle = t.shadow;
+            targetCtx.fill();
+
+            drawRoundRect(targetCtx, marginX, topY, tagW, tagH, 16);
+            targetCtx.fillStyle = t.hookBg;
+            targetCtx.fill();
+            targetCtx.lineWidth = 4;
+            targetCtx.strokeStyle = t.border;
+            targetCtx.stroke();
+
+            targetCtx.fillStyle = t.hookText;
+            targetCtx.textAlign = 'left';
+            targetCtx.textBaseline = 'middle';
+            for (var hl = 0; hl < hookLines.length; hl++) {
+              var hy = topY + (hookLines.length === 1 ? tagH / 2 + 1 : 34 + hl * 40);
+              targetCtx.fillText(hookLines[hl], marginX + 24, hy);
+            }
+            targetCtx.restore();
+          }
+
+          // 4. Central Screenshot Card Frame
+          var cardX = 76;
+          var cardY = 278;
+          var cardW = W - cardX * 2;
+          var cardH = 1140;
+          var cardR = 32;
+
+          // Hard offset shadow
+          drawRoundRect(targetCtx, cardX + 14, cardY + 14, cardW, cardH, cardR);
+          targetCtx.fillStyle = t.shadow;
+          targetCtx.fill();
+
+          // Card background
+          drawRoundRect(targetCtx, cardX, cardY, cardW, cardH, cardR);
+          targetCtx.fillStyle = t.cardBg;
+          targetCtx.fill();
+
+          // Clipped content inside card
+          targetCtx.save();
+          drawRoundRect(targetCtx, cardX, cardY, cardW, cardH, cardR);
+          targetCtx.clip();
+
+          if (state.image) {
+            var img = state.image;
+            var imgRatio = img.width / img.height;
+            var baseW, baseH;
+
+            if (state.fitMode === 'cover') {
+              var cardRatio = cardW / cardH;
+              if (imgRatio > cardRatio) {
+                baseH = cardH;
+                baseW = baseH * imgRatio;
+              } else {
+                baseW = cardW;
+                baseH = baseW / imgRatio;
+              }
+            } else {
+              var pad = 36;
+              var inW = cardW - pad * 2;
+              var inH = cardH - pad * 2;
+              var inRatio = inW / inH;
+              if (imgRatio > inRatio) {
+                baseW = inW;
+                baseH = baseW / imgRatio;
+              } else {
+                baseH = inH;
+                baseW = baseH * imgRatio;
+              }
+            }
+
+            var drawW = baseW * state.zoom;
+            var drawH = baseH * state.zoom;
+            var drawX = cardX + (cardW - drawW) / 2 + state.posX;
+            var drawY = cardY + (cardH - drawH) / 2 + state.posY;
+            targetCtx.drawImage(img, drawX, drawY, drawW, drawH);
+          } else {
+            // Crisp Placeholder so preview is never blank
+            targetCtx.fillStyle = '#F7F8FA';
+            targetCtx.fillRect(cardX, cardY, cardW, cardH);
+
+            targetCtx.save();
+            targetCtx.strokeStyle = '#94A3B8';
+            targetCtx.lineWidth = 4;
+            targetCtx.setLineDash([18, 14]);
+            drawRoundRect(targetCtx, cardX + 56, cardY + 56, cardW - 112, cardH - 112, 24);
+            targetCtx.stroke();
+            targetCtx.restore();
+
+            // Minimalist icon inside placeholder
+            var cx = W / 2;
+            var cy = cardY + cardH / 2 - 80;
+            drawRoundRect(targetCtx, cx - 68, cy - 52, 136, 104, 18);
+            targetCtx.fillStyle = '#E2E8F0';
+            targetCtx.fill();
+            targetCtx.lineWidth = 5;
+            targetCtx.strokeStyle = '#111827';
+            targetCtx.stroke();
+
+            targetCtx.beginPath();
+            targetCtx.arc(cx - 24, cy - 16, 12, 0, Math.PI * 2);
+            targetCtx.fillStyle = '#FACC15';
+            targetCtx.fill();
+            targetCtx.stroke();
+
+            targetCtx.beginPath();
+            targetCtx.moveTo(cx - 52, cy + 36);
+            targetCtx.lineTo(cx - 10, cy - 2);
+            targetCtx.lineTo(cx + 18, cy + 22);
+            targetCtx.lineTo(cx + 48, cy - 14);
+            targetCtx.lineTo(cx + 56, cy + 36);
+            targetCtx.closePath();
+            targetCtx.fillStyle = '#CBD5E1';
+            targetCtx.fill();
+            targetCtx.stroke();
+
+            targetCtx.fillStyle = '#111827';
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.font = '800 44px ' + FONT_STACK;
+            targetCtx.fillText('SCREENSHOT PRODUK', cx, cardY + cardH / 2 + 44);
+
+            targetCtx.fillStyle = '#4B5563';
+            targetCtx.font = '600 30px ' + FONT_STACK;
+            targetCtx.fillText('Upload gambar Amazon atau Shopee', cx, cardY + cardH / 2 + 104);
+            targetCtx.fillText('melalui panel kontrol', cx, cardY + cardH / 2 + 148);
+          }
+          targetCtx.restore();
+
+          // Card border stroke
+          drawRoundRect(targetCtx, cardX, cardY, cardW, cardH, cardR);
+          targetCtx.lineWidth = 8;
+          targetCtx.strokeStyle = t.border;
+          targetCtx.stroke();
+
+          // 5. Promo / Price Badge below card
+          var promoText = (state.promo || '').trim();
+          var promoY = cardY + cardH + 54;
+          if (promoText) {
+            targetCtx.save();
+            targetCtx.font = '800 32px ' + FONT_STACK;
+            var pLines = wrapText(targetCtx, promoText, cardW - 72).slice(0, 2);
+            var longestP = 0;
+            for (var p = 0; p < pLines.length; p++) {
+              var pw = targetCtx.measureText(pLines[p]).width;
+              if (pw > longestP) longestP = pw;
+            }
+            var pW = Math.min(longestP + 76, cardW);
+            var pH = pLines.length === 1 ? 80 : 124;
+            var pX = (W - pW) / 2;
+
+            drawRoundRect(targetCtx, pX + 8, promoY + 8, pW, pH, 22);
+            targetCtx.fillStyle = t.shadow;
+            targetCtx.fill();
+
+            drawRoundRect(targetCtx, pX, promoY, pW, pH, 22);
+            targetCtx.fillStyle = b.bg;
+            targetCtx.fill();
+            targetCtx.lineWidth = 5;
+            targetCtx.strokeStyle = b.border;
+            targetCtx.stroke();
+
+            targetCtx.fillStyle = b.text;
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            for (var pl = 0; pl < pLines.length; pl++) {
+              var py = promoY + (pLines.length === 1 ? pH / 2 + 1 : 40 + pl * 44);
+              targetCtx.fillText(pLines[pl], W / 2, py);
+            }
+            targetCtx.restore();
+            promoY += pH;
+          }
+
+          // 6. Sub-judul / Catatan Bawah
+          var subText = (state.subnote || '').trim();
+          if (subText) {
+            targetCtx.save();
+            targetCtx.fillStyle = t.muted;
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'top';
+            targetCtx.font = '600 30px ' + FONT_STACK;
+            var sLines = wrapText(targetCtx, subText, W - marginX * 2).slice(0, 2);
+            var sStartY = promoY + 34;
+            for (var s = 0; s < sLines.length; s++) {
+              targetCtx.fillText(sLines[s], W / 2, sStartY + s * 40);
+            }
+            targetCtx.restore();
+          }
+
+          // 7. Dashed Guide Box: "Area Stiker Link IG"
+          if (!(isExport && state.hideGuideOnExport)) {
+            var gW = 640;
+            var gH = 136;
+            var gX = (W - gW) / 2;
+            var gY = H - 220;
+
+            targetCtx.save();
+            drawRoundRect(targetCtx, gX, gY, gW, gH, 26);
+            targetCtx.fillStyle = t.guideBg;
+            targetCtx.fill();
+
+            targetCtx.strokeStyle = t.guideStroke;
+            targetCtx.lineWidth = 4;
+            targetCtx.setLineDash([16, 12]);
+            drawRoundRect(targetCtx, gX, gY, gW, gH, 26);
+            targetCtx.stroke();
+            targetCtx.setLineDash([]);
+
+            targetCtx.fillStyle = t.guideText;
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.font = '700 30px ' + FONT_STACK;
+            targetCtx.fillText('Area Stiker Link IG', W / 2, gY + gH / 2 + 1);
+            targetCtx.restore();
+          }
+        }
+
+        function redraw() {
+          try {
+            renderStory(ctx, false);
+          } catch (err) {
+            console.error('Render error:', err);
+          }
+        }
+
+        // File upload handler
+        function handleFile(file) {
+          if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+            showToast('Pilih file gambar (PNG, JPG, atau WEBP).');
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              state.image = img;
+              document.getElementById('resetImgBtn').classList.remove('hidden');
+              redraw();
+              showToast('Screenshot berhasil dimuat!');
+            };
+            img.onerror = function () {
+              showToast('Gagal memuat gambar tersebut.');
+            };
+            img.src = ev.target.result;
+          };
+          reader.onerror = function () {
+            showToast('Gagal membaca file gambar.');
+          };
+          reader.readAsDataURL(file);
+        }
+
+        // Bind Image Input & Drag-Drop
+        var imageInput = document.getElementById('imageInput');
+        var dropZone = document.getElementById('dropZone');
+        var resetImgBtn = document.getElementById('resetImgBtn');
+
+        imageInput.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) {
+            handleFile(e.target.files[0]);
+          }
+        });
+
+        dropZone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', function () {
+          dropZone.classList.remove('dragover');
+        });
+        dropZone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropZone.classList.remove('dragover');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleFile(e.dataTransfer.files[0]);
+          }
+        });
+
+        resetImgBtn.addEventListener('click', function () {
+          state.image = null;
+          state.zoom = 1;
+          state.posX = 0;
+          state.posY = 0;
+          imageInput.value = '';
+          document.getElementById('zoomSlider').value = '100';
+          document.getElementById('zoomVal').textContent = '100%';
+          document.getElementById('posXSlider').value = '0';
+          document.getElementById('posXVal').textContent = '0';
+          document.getElementById('posYSlider').value = '0';
+          document.getElementById('posYVal').textContent = '0';
+          resetImgBtn.classList.add('hidden');
+          redraw();
+        });
+
+        // Fit Mode Buttons
+        var fitBtns = document.querySelectorAll('.fit-btn');
+        for (var i = 0; i < fitBtns.length; i++) {
+          fitBtns[i].addEventListener('click', function () {
+            state.fitMode = this.getAttribute('data-fit');
+            for (var j = 0; j < fitBtns.length; j++) fitBtns[j].classList.remove('active');
+            this.classList.add('active');
+            redraw();
+          });
+        }
+
+        // Sliders
+        document.getElementById('zoomSlider').addEventListener('input', function (e) {
+          state.zoom = Number(e.target.value) / 100;
+          document.getElementById('zoomVal').textContent = e.target.value + '%';
+          redraw();
+        });
+        document.getElementById('posYSlider').addEventListener('input', function (e) {
+          state.posY = Number(e.target.value);
+          document.getElementById('posYVal').textContent = e.target.value;
+          redraw();
+        });
+        document.getElementById('posXSlider').addEventListener('input', function (e) {
+          state.posX = Number(e.target.value);
+          document.getElementById('posXVal').textContent = e.target.value;
+          redraw();
+        });
+
+        // Theme Buttons
+        var themeBtns = document.querySelectorAll('.theme-btn');
+        for (var tIdx = 0; tIdx < themeBtns.length; tIdx++) {
+          themeBtns[tIdx].addEventListener('click', function () {
+            state.theme = this.getAttribute('data-theme');
+            for (var k = 0; k < themeBtns.length; k++) themeBtns[k].classList.remove('active');
+            this.classList.add('active');
+            redraw();
+          });
+        }
+
+        // YouTube Ad Badge Presets & Input
+        var adPresets = document.querySelectorAll('.ad-preset');
+        var adBadgeInput = document.getElementById('adBadgeInput');
+        for (var a = 0; a < adPresets.length; a++) {
+          adPresets[a].addEventListener('click', function () {
+            var val = this.getAttribute('data-ad');
+            state.adBadgeText = val;
+            adBadgeInput.value = val;
+            for (var b = 0; b < adPresets.length; b++) adPresets[b].classList.remove('active');
+            this.classList.add('active');
+            redraw();
+          });
+        }
+        adBadgeInput.addEventListener('input', function (e) {
+          state.adBadgeText = e.target.value;
+          redraw();
+        });
+
+        // Ad Badge Style Toggle
+        var adStyleBtns = document.querySelectorAll('.adstyle-btn');
+        for (var s = 0; s < adStyleBtns.length; s++) {
+          adStyleBtns[s].addEventListener('click', function () {
+            state.adBadgeStyle = this.getAttribute('data-adstyle');
+            for (var sb = 0; sb < adStyleBtns.length; sb++) adStyleBtns[sb].classList.remove('active');
+            this.classList.add('active');
+            redraw();
+          });
+        }
+
+        // Text Inputs
+        document.getElementById('headlineInput').addEventListener('input', function (e) {
+          state.headline = e.target.value;
+          redraw();
+        });
+        document.getElementById('subnoteInput').addEventListener('input', function (e) {
+          state.subnote = e.target.value;
+          redraw();
+        });
+        document.getElementById('promoInput').addEventListener('input', function (e) {
+          state.promo = e.target.value;
+          redraw();
+        });
+
+        // Badge Color Buttons
+        var colorBtns = document.querySelectorAll('.badge-color-btn');
+        for (var c = 0; c < colorBtns.length; c++) {
+          colorBtns[c].addEventListener('click', function () {
+            state.badgeColor = this.getAttribute('data-color');
+            for (var cb = 0; cb < colorBtns.length; cb++) colorBtns[cb].classList.remove('active');
+            this.classList.add('active');
+            redraw();
+          });
+        }
+
+        // Hide guide checkbox
+        document.getElementById('hideGuideToggle').addEventListener('change', function (e) {
+          state.hideGuideOnExport = !!e.target.checked;
+        });
+
+        // Export clean PNG 1080x1920
+        document.getElementById('downloadBtn').addEventListener('click', function () {
+          try {
+            var exportCanvas = document.createElement('canvas');
+            exportCanvas.width = W;
+            exportCanvas.height = H;
+            var exportCtx = exportCanvas.getContext('2d');
+            renderStory(exportCtx, true);
+
+            var dataUrl = exportCanvas.toDataURL('image/png', 1.0);
+            var link = document.createElement('a');
+            link.download = 'poptusias-story.png';
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('Story PNG (1080×1920) berhasil di-download!');
+          } catch (err) {
+            console.error('Export error:', err);
+            showToast('Gagal mengunduh gambar. Coba gunakan browser lain.');
+          }
+        });
+
+        // Initial render immediately on load so canvas is never blank
+        redraw();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
